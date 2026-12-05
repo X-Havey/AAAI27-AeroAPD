@@ -10,13 +10,13 @@ Han Xiao<sup>∗</sup>, Zhenzhong Wang<sup>∗</sup>, Yujiao Yang, Chunhe Liu, M
 
 ## Motivation
 
-When a baseline lacks an effective way to combine geometry and design parameters, giving it both inputs can make its predictions worse. AeroAPD connects the two by using parameters to guide local geometry features and complementary shape information to refine each parameter.
+When a baseline lacks an effective way to combine geometry and design parameters, giving it both inputs can make its predictions worse. AeroAPD uses design parameters to guide local surface features and draws on complementary geometric information.
 
 [![Single- and dual-input RMSE for pressure, wall shear stress, and velocity across seven baselines.](motivation.svg)](motivation.svg)
 
 ## How AeroAPD works
 
-Each surface token first selects the design parameters most relevant to it. In the other direction, each parameter token uses the current shape to refine its representation. It pools complementary geometry features and removes the component already captured by aligned features. The decoder uses both sets of updated tokens to predict the flow fields.
+Surface tokens query parameter tokens through cross-attention. For each parameter token, cosine similarity defines two sets of pooling weights over the updated surface tokens. The model removes the projection of the complementary summary onto the aligned summary, then uses the residual to scale and shift the parameter token. The decoder maps both token sets to flow fields.
 
 [![AeroAPD architecture showing parameter-to-geometry attention, geometry-to-parameter projection residuals, and the field decoder.](framework.png)](framework.png)
 
