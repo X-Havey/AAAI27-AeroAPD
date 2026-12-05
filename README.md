@@ -6,7 +6,7 @@ AAAI 2027 · School of Informatics, Xiamen University
 Han Xiao<sup>∗</sup>, Zhenzhong Wang<sup>∗</sup>, Yujiao Yang, Chunhe Liu, Min Jiang<sup>†</sup>  
 <sup>∗</sup>Equal contribution · <sup>†</sup>Corresponding author
 
-[Core interaction](apd/interaction.py) · [Full model](apd/model.py) · [Appendix](Appendix.pdf)
+[Core interaction](apd/interaction.py) · [Full model](apd/model.py) · [Appendix](#appendix)
 
 ## Motivation
 
@@ -37,4 +37,8 @@ with torch.inference_mode():
 pressure, wall_shear_stress, velocity = fields.split((1, 3, 3), dim=1)
 ```
 
-For AirfRANS, use `AerodynamicOperator(grid_shape=(1, 128, 256))` and `apd.decode_airfrans` to recover the four output fields. Appendix D describes input preparation for both datasets.
+For AirfRANS, use `AerodynamicOperator(grid_shape=(1, 128, 256))` and `apd.decode_airfrans` to recover the four output fields.
+
+## Appendix
+
+The appendix will be uploaded here.
