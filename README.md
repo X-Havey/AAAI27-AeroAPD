@@ -10,7 +10,7 @@ Han Xiao<sup>∗</sup>, Zhenzhong Wang<sup>∗</sup>, Yujiao Yang, Chunhe Liu, M
 
 ## Motivation
 
-On DrivAerNet++, giving a baseline both geometry and design parameters raises pressure RMSE for six of seven models and wall shear stress RMSE for all seven. Velocity RMSE changes by at most 1.2%.
+A car’s rear slant appears both in its surface geometry and as a design parameter, so combining the inputs directly can give that feature too much weight and obscure local details that matter for the flow. AeroAPD lets each surface region draw on the parameters that describe it, then refines each parameter with shape details it does not already capture.
 
 [![Single- and dual-input RMSE for pressure, wall shear stress, and velocity across seven baselines.](motivation.svg)](motivation.svg)
 
