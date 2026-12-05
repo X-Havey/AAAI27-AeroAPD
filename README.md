@@ -10,7 +10,7 @@ Han Xiao<sup>∗</sup>, Zhenzhong Wang<sup>∗</sup>, Yujiao Yang, Chunhe Liu, M
 
 ## Motivation
 
-A car’s rear slant appears both in its surface geometry and as a design parameter, so combining the inputs directly can give that feature too much weight and obscure local details that matter for the flow. AeroAPD lets each surface region draw on the parameters that describe it, then refines each parameter with shape details it does not already capture.
+When a baseline lacks an effective way to combine geometry and design parameters, giving it both inputs can make its predictions worse. AeroAPD connects the two by using parameters to guide local geometry features and complementary shape information to refine each parameter.
 
 [![Single- and dual-input RMSE for pressure, wall shear stress, and velocity across seven baselines.](motivation.svg)](motivation.svg)
 
