@@ -10,9 +10,9 @@ Han Xiao<sup>∗</sup>, Zhenzhong Wang<sup>∗</sup>, Yujiao Yang, Chunhe Liu, M
 
 ## Motivation
 
-A surface point cloud shows the shape of a car. A parameter such as rear slant tells us which part of that shape a designer can change. Both carry useful information, yet six of the seven baselines below have higher pressure error when given both inputs.
+On DrivAerNet++, giving a baseline both geometry and design parameters raises pressure RMSE for six of seven models and wall shear stress RMSE for all seven. Velocity RMSE changes by at most 1.2%.
 
-[![Single- and dual-input baselines on DrivAerNet++. Pressure RMSE increases for six of seven baselines, while velocity errors show a mixed response.](intro.png)](intro.png)
+[![Single- and dual-input RMSE for pressure, wall shear stress, and velocity across seven baselines.](motivation.svg)](motivation.svg)
 
 ## How AeroAPD works
 
