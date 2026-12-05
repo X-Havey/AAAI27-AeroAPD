@@ -8,9 +8,17 @@ Han Xiao<sup>∗</sup>, Zhenzhong Wang<sup>∗</sup>, Yujiao Yang, Chunhe Liu, M
 
 [Core interaction](apd/interaction.py) · [Full model](apd/model.py) · [Appendix](Appendix.pdf)
 
-AeroAPD predicts aerodynamic fields from surface geometry and design or operating parameters. Each geometry token first retrieves the parameters relevant to it. In the reverse direction, each parameter token pools aligned and complementary geometry features. The model removes the aligned component from the complementary summary and uses the residual to update that parameter token.
+## Motivation
 
-![AeroAPD encodes surface geometry and parameters, exchanges information in two directions, and decodes pressure, wall shear stress, and velocity.](framework.png)
+A surface point cloud shows the shape of a car. A parameter such as rear slant tells us which part of that shape a designer can change. Both carry useful information, yet six of the seven baselines below have higher pressure error when given both inputs.
+
+[![Single- and dual-input baselines on DrivAerNet++. Pressure RMSE increases for six of seven baselines, while velocity errors show a mixed response.](intro.png)](intro.png)
+
+## How AeroAPD works
+
+Each surface token first selects the design parameters most relevant to it. In the other direction, each parameter token uses the current shape to refine its representation. It pools complementary geometry features and removes the component already captured by aligned features. The decoder uses both sets of updated tokens to predict the flow fields.
+
+[![AeroAPD architecture showing parameter-to-geometry attention, geometry-to-parameter projection residuals, and the field decoder.](framework.png)](framework.png)
 
 ## Quick start
 
